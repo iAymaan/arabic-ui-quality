@@ -1,0 +1,48 @@
+name: Arabic UI Quality
+description: Audit Arabic and English interfaces and upload a JSON report and screenshot evidence
+branding:
+  icon: globe
+  color: blue
+inputs:
+  ar:
+    description: URL of the running Arabic page
+    required: true
+  en:
+    description: Optional URL of the running English page
+  baseline:
+    description: Optional path to an earlier report.json in the runner workspace
+  fail-on:
+    description: Fail on new error or warning findings. Leave empty for reporting only.
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+    - shell: bash
+      working-directory: ${{ github.action_path }}
+      run: |
+        npm ci
+        npx playwright install --with-deps chromium
+    - id: audit
+      shell: bash
+      env:
+        AUDIT_ACTION: ${{ github.action_path }}
+        AUDIT_AR: ${{ inputs.ar }}
+        AUDIT_EN: ${{ inputs.en }}
+        AUDIT_BASELINE: ${{ inputs.baseline }}
+        AUDIT_FAIL_ON: ${{ inputs.fail-on }}
+      run: |
+        output="$(mktemp -d "$RUNNER_TEMP/arabic-ui-quality.XXXXXX")"
+        printf 'path=%s\n' "$output" >> "$GITHUB_OUTPUT"
+        flags=(--ar "$AUDIT_AR" --out "$output")
+        if [[ -n "$AUDIT_EN" ]]; then flags+=(--en "$AUDIT_EN"); fi
+        if [[ -n "$AUDIT_BASELINE" ]]; then flags+=(--baseline "$AUDIT_BASELINE"); fi
+        if [[ -n "$AUDIT_FAIL_ON" ]]; then flags+=(--fail-on "$AUDIT_FAIL_ON"); fi
+        node "$AUDIT_ACTION/audit.mjs" "${flags[@]}"
+    - uses: actions/upload-artifact@v4
+      if: ${{ always() && steps.audit.outputs.path != '' }}
+      with:
+        name: arabic-ui-quality
+        path: ${{ steps.audit.outputs.path }}
+        if-no-files-found: warn

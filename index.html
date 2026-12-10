@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="تقرير مرئي لمشكلات الاتجاه وقص النص والتمرير الأفقي.">
+<title>Arabic UI Quality | اختبر واجهتك العربية قبل النشر</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head><body>
+<header><nav class="wrap"><a class="brand" href="./" dir="ltr"><img src="logo.png" width="32" height="32" alt="">Arabic UI Quality</a><a href="https://github.com/iAymaan/arabic-ui-quality">GitHub ↗</a></nav></header>
+<main class="wrap">
+<section class="hero"><img src="logo.png" alt="" width="80" height="80"><h1>اختبر واجهتك العربية قبل النشر</h1><p>تقرير مرئي لمشكلات الاتجاه وقص النص والتمرير الأفقي.</p></section>
+<section class="panel">
+  <h2>تقرير فحص الواجهة</h2>
+  <div class="controls">
+    <button id="example" class="primary">اعرض تقرير المثال</button>
+    <label>افتح تقريرًا من الأداة<input id="file" type="file" accept=".json,application/json"></label>
+    <label>الصفحة والمقاس<select id="profile"></select></label>
+  </div>
+  <p id="status" role="status"></p>
+  <div class="cols">
+    <div id="findings"></div>
+    <figure id="proof" hidden><figcaption>لقطة أثناء الفحص</figcaption><img id="shot" alt="لقطة شاشة من اختبار الواجهة"></figure>
+  </div>
+</section>
+<section class="panel">
+  <h2>شغّل الفحص على تطبيقك</h2>
+  <p>مرّر روابط الواجهة بعد تشغيلها. راجع النتائج حسب المقاس، وأضف تقريرًا سابقًا عشان تتابع الأخطاء الجديدة.</p>
+  <pre dir="ltr">node audit.mjs --ar http://localhost:3000/ar --en http://localhost:3000/en</pre>
+  <a href="https://github.com/iAymaan/arabic-ui-quality#github-actions">الإعداد وGitHub Actions ↗</a>
+</section>
+
+</main>
+<footer class="wrap"><a href="https://github.com/iAymaan/arabic-ui-quality/blob/main/LICENSE">MIT</a><span>Arabic UI Quality</span></footer>
+</body></html>

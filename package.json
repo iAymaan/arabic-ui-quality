@@ -1,0 +1,1 @@
+{"name":"arabic-ui-quality","version":"0.1.0","private":true,"license":"MIT","scripts":{"test":"node --test"},"dependencies":{"playwright":"1.65.2"}}
