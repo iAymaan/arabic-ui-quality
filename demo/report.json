@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-10T10:18:17.407Z",
+  "scans": [
+    {
+      "profile": "ar-mobile",
+      "width": 390,
+      "height": 844,
+      "direction": "rtl",
+      "screenshot": "ar-mobile.png",
+      "issues": [
+        {
+          "rule": "horizontal-overflow",
+          "severity": "error",
+          "selector": "html:nth-child(1)",
+          "detail": "Document exceeds the viewport by 176 px.",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 494
+          }
+        },
+        {
+          "rule": "arabic-text-clipped",
+          "severity": "warning",
+          "selector": "#order-name",
+          "detail": "Arabic text can extend past a clipped element.",
+          "box": {
+            "x": 217,
+            "y": 256,
+            "width": 125,
+            "height": 38
+          }
+        },
+        {
+          "rule": "directional-icon",
+          "severity": "warning",
+          "selector": "#next-arrow",
+          "detail": "Expected the annotated icon to face left.",
+          "box": {
+            "x": 281,
+            "y": 315,
+            "width": 20,
+            "height": 28
+          }
+        }
+      ],
+      "limited": false
+    },
+    {
+      "profile": "ar-desktop",
+      "width": 1440,
+      "height": 900,
+      "direction": "rtl",
+      "screenshot": "ar-desktop.png",
+      "issues": [
+        {
+          "rule": "arabic-text-clipped",
+          "severity": "warning",
+          "selector": "#order-name",
+          "detail": "Arabic text can extend past a clipped element.",
+          "box": {
+            "x": 1061,
+            "y": 256,
+            "width": 125,
+            "height": 38
+          }
+        },
+        {
+          "rule": "directional-icon",
+          "severity": "warning",
+          "selector": "#next-arrow",
+          "detail": "Expected the annotated icon to face left.",
+          "box": {
+            "x": 1125,
+            "y": 315,
+            "width": 20,
+            "height": 28
+          }
+        }
+      ],
+      "limited": false
+    },
+    {
+      "profile": "en-mobile",
+      "width": 390,
+      "height": 844,
+      "direction": "ltr",
+      "screenshot": "en-mobile.png",
+      "issues": [],
+      "limited": false
+    },
+    {
+      "profile": "en-desktop",
+      "width": 1440,
+      "height": 900,
+      "direction": "ltr",
+      "screenshot": "en-desktop.png",
+      "issues": [],
+      "limited": false
+    }
+  ],
+  "regressions": [
+    {
+      "rule": "horizontal-overflow",
+      "severity": "error",
+      "selector": "html:nth-child(1)",
+      "detail": "Document exceeds the viewport by 176 px.",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 494
+      },
+      "profile": "ar-mobile"
+    },
+    {
+      "rule": "arabic-text-clipped",
+      "severity": "warning",
+      "selector": "#order-name",
+      "detail": "Arabic text can extend past a clipped element.",
+      "box": {
+        "x": 217,
+        "y": 256,
+        "width": 125,
+        "height": 38
+      },
+      "profile": "ar-mobile"
+    },
+    {
+      "rule": "directional-icon",
+      "severity": "warning",
+      "selector": "#next-arrow",
+      "detail": "Expected the annotated icon to face left.",
+      "box": {
+        "x": 281,
+        "y": 315,
+        "width": 20,
+        "height": 28
+      },
+      "profile": "ar-mobile"
+    },
+    {
+      "rule": "arabic-text-clipped",
+      "severity": "warning",
+      "selector": "#order-name",
+      "detail": "Arabic text can extend past a clipped element.",
+      "box": {
+        "x": 1061,
+        "y": 256,
+        "width": 125,
+        "height": 38
+      },
+      "profile": "ar-desktop"
+    },
+    {
+      "rule": "directional-icon",
+      "severity": "warning",
+      "selector": "#next-arrow",
+      "detail": "Expected the annotated icon to face left.",
+      "box": {
+        "x": 1125,
+        "y": 315,
+        "width": 20,
+        "height": 28
+      },
+      "profile": "ar-desktop"
+    }
+  ]
+}
